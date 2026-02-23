@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Neon Tetris</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-wrapper">
+        <h1 class="game-title desktop-only">NEON TETRIS</h1>
+
+        <div class="game-container">
+            <!-- Left Panel (Hold/Stats) -->
+            <div class="side-panel left-panel glass-panel">
+                <div class="stat-box score-box">
+                    <span class="stat-label">SCORE</span>
+                    <span id="score" class="stat-value highlight">0</span>
+                </div>
+
+                <div class="stat-box">
+                    <span class="stat-label">HIGH SCORE</span>
+                    <span id="high-score" class="stat-value">0</span>
+                </div>
+            </div>
+
+            <!-- Main Board -->
+            <div class="board-container glass-panel">
+                <h1 class="game-title mobile-only">NEON TETRIS</h1>
+                <div class="canvas-wrapper">
+                    <canvas id="game-board" width="300" height="600"></canvas>
+
+                    <!-- Game Over / Start Overlay -->
+                    <div id="game-overlay" class="overlay">
+                        <h2 id="overlay-title" class="glitch-text" data-text="TETRIS">TETRIS</h2>
+                        <div id="final-score-display" class="hidden">
+                            <p>SCORE: <span id="final-score">0</span></p>
+                        </div>
+                        <button id="start-btn" class="neon-btn">PLAY</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel (Next/Level) -->
+            <div class="side-panel right-panel glass-panel">
+                <div class="next-piece-box">
+                    <span class="stat-label">NEXT</span>
+                    <div class="canvas-wrapper-small">
+                        <canvas id="next-piece" width="120" height="120"></canvas>
+                    </div>
+                </div>
+
+                <div class="stat-box">
+                    <span class="stat-label">LEVEL</span>
+                    <span id="level" class="stat-value text-glow">1</span>
+                </div>
+
+                <div class="stat-box">
+                    <span class="stat-label">LINES</span>
+                    <span id="lines" class="stat-value">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Controls -->
+        <div class="mobile-controls glass-panel">
+            <div class="control-row">
+                <button id="btn-rotate" class="control-btn" aria-label="Rotate">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+                </button>
+                <button id="btn-drop" class="control-btn action-btn" aria-label="Hard Drop">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z" transform="rotate(180 12 12)"/></svg>
+                </button>
+            </div>
+            <div class="d-pad">
+                <button id="btn-left" class="control-btn" aria-label="Move Left">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"/></svg>
+                </button>
+                <button id="btn-down" class="control-btn" aria-label="Soft Drop">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                </button>
+                <button id="btn-right" class="control-btn" aria-label="Move Right">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cần load file JS logic sau -->
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
